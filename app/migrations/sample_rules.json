@@ -1,0 +1,152 @@
+[
+  {
+    "rule_data": {
+      "name": "Interview Emails Auto-Process",
+      "description": "Automatically process emails from recruitment companies about interviews",
+      "predicate": "ALL",
+      "is_active": true
+    },
+    "conditions": [
+      {
+        "field_name": "FROM",
+        "predicate": "CONTAINS",
+        "value": "tenmiles.com"
+      },
+      {
+        "field_name": "SUBJECT",
+        "predicate": "CONTAINS",
+        "value": "Interview"
+      },
+      {
+        "field_name": "RECEIVED_AT",
+        "predicate": "LESS_THAN",
+        "value": "2",
+        "date_unit": "DAYS"
+      }
+    ],
+    "actions": [
+      {
+        "action_type": "MARK_AS_READ"
+      }
+    ]
+  },
+  {
+    "rule_data": {
+      "name": "Newsletter Auto-Archive",
+      "description": "Automatically move newsletters to archive folder",
+      "predicate": "ANY",
+      "is_active": true
+    },
+    "conditions": [
+      {
+        "field_name": "FROM",
+        "predicate": "CONTAINS",
+        "value": "newsletter"
+      },
+      {
+        "field_name": "SUBJECT",
+        "predicate": "CONTAINS",
+        "value": "unsubscribe"
+      }
+    ],
+    "actions": [
+      {
+        "action_type": "MOVE_MESSAGE",
+        "target_value": "Archive"
+      },
+      {
+        "action_type": "MARK_AS_READ"
+      }
+    ]
+  },
+  {
+    "rule_data": {
+      "name": "Important Client Emails",
+      "description": "Mark emails from important clients as read and move to priority folder",
+      "predicate": "ALL",
+      "is_active": false
+    },
+    "conditions": [
+      {
+        "field_name": "FROM",
+        "predicate": "CONTAINS",
+        "value": "@client.com"
+      },
+      {
+        "field_name": "SUBJECT",
+        "predicate": "DOES_NOT_CONTAIN",
+        "value": "out of office"
+      }
+    ],
+    "actions": [
+      {
+        "action_type": "MOVE_MESSAGE",
+        "target_value": "Priority"
+      }
+    ]
+  },
+  {
+    "rule_data": {
+      "name": "Old Promotional Emails",
+      "description": "Archive promotional emails older than 7 days",
+      "predicate": "ALL",
+      "is_active": true
+    },
+    "conditions": [
+      {
+        "field_name": "SUBJECT",
+        "predicate": "CONTAINS",
+        "value": "promo"
+      },
+      {
+        "field_name": "RECEIVED_AT",
+        "predicate": "GREATER_THAN",
+        "value": "7",
+        "date_unit": "DAYS"
+      }
+    ],
+    "actions": [
+      {
+        "action_type": "MOVE_MESSAGE",
+        "target_value": "Archive"
+      },
+      {
+        "action_type": "MARK_AS_READ"
+      }
+    ]
+  },
+  {
+    "rule_data": {
+      "name": "Test",
+      "description": "Testing rule",
+      "predicate": "ANY",
+      "is_active": true
+    },
+    "conditions": [
+      {
+        "field_name": "FROM",
+        "predicate": "CONTAINS",
+        "value": "quora.com"
+      },
+      {
+        "field_name": "SUBJECT",
+        "predicate": "CONTAINS",
+        "value": "what"
+      },
+      {
+        "field_name": "MESSAGE",
+        "predicate": "CONTAINS",
+        "value": "urgent"
+      }
+    ],
+    "actions": [
+      {
+        "action_type": "MOVE_MESSAGE",
+        "target_value": "Quora"
+      },
+       {
+        "action_type": "MARK_AS_READ"
+      }
+    ]
+  }
+]
